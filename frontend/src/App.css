@@ -1,0 +1,517 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #0a0a0a;
+    color: #e0e0e0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+}
+
+.app {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #222;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tabs button {
+    padding: 8px 16px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #888;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.tabs button:hover {
+    background: #222;
+    color: #fff;
+}
+
+.tabs button.active {
+    background: #0af;
+    border-color: #0af;
+    color: #000;
+    font-weight: 600;
+}
+
+/* Controls */
+.controls {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.controls-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.control-group label {
+    font-size: 0.8rem;
+    color: #888;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.control-group label span {
+    color: #0af;
+    font-family: monospace;
+}
+
+.control-group input[type="range"] {
+    width: 100%;
+    accent-color: #0af;
+}
+
+.run-button {
+    width: 100%;
+    padding: 10px;
+    background: #0af;
+    border: none;
+    border-radius: 4px;
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.run-button:hover {
+    background: #0cf;
+}
+
+.run-button:disabled {
+    background: #333;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* Plots */
+.plots {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.plots.grid-1 {
+    grid-template-columns: 1fr;
+}
+
+.plots.grid-2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.plot-container {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 6px;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.plot-container.large {
+    min-height: 500px;
+}
+
+.plot-container.extra-large {
+    min-height: 600px;
+}
+
+/* Error */
+.error {
+    background: #311;
+    border: 1px solid #a44;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 12px;
+    color: #faa;
+    font-size: 0.9rem;
+}
+
+/* Precession Table */
+.precession-table {
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    overflow-y: auto;
+}
+
+.precession-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.precession-table tr.section-header th {
+    background: #1a1a1a;
+    color: #666;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 6px 8px;
+    border: none;
+}
+
+.precession-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.precession-table td:first-child {
+    color: #888;
+}
+
+.precession-table td:last-child {
+    font-family: monospace;
+    color: #0af;
+    text-align: right;
+}
+
+.precession-table td.bound {
+    color: #0af;
+}
+
+.precession-table td.unbound {
+    color: #f80;
+}
+
+.precession-table td.plunge {
+    color: #f44;
+}
+
+.precession-table tr.good td:last-child {
+    color: #0f8;
+}
+
+.precession-table tr.ok td:last-child {
+    color: #ff0;
+}
+
+.precession-table tr.bad td:last-child {
+    color: #f44;
+}
+
+/* Basin 3D */
+.basin-3d-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.basin-3d-container .view-toggle {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+.basin-3d-container .view-toggle button {
+    padding: 4px 12px;
+    background: #222;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #888;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.basin-3d-container .view-toggle button.active {
+    color: #000;
+}
+
+.basin-3d-container .view-toggle button.bound.active {
+    background: #0af;
+    border-color: #0af;
+}
+
+.basin-3d-container .view-toggle button.unbound.active {
+    background: #f80;
+    border-color: #f80;
+}
+
+.basin-3d-container .view-toggle button.plunge.active {
+    background: #f44;
+    border-color: #f44;
+}
+
+.basin-3d-container .view-toggle button.forbidden.active {
+    background: #666;
+    border-color: #666;
+}
+
+.basin-3d-container .view-toggle button.bound {
+    border-color: #0af;
+    color: #0af;
+}
+
+.basin-3d-container .view-toggle button.unbound {
+    border-color: #f80;
+    color: #f80;
+}
+
+.basin-3d-container .view-toggle button.plunge {
+    border-color: #f44;
+    color: #f44;
+}
+
+.basin-3d-container .view-toggle button.forbidden {
+    border-color: #666;
+    color: #666;
+}
+
+.basin-3d-container .view-toggle button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.basin-3d-container .view-toggle .separator {
+    color: #333;
+}
+
+.basin-3d-container .view-toggle .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #888;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.basin-3d-stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px;
+    font-size: 0.8rem;
+}
+
+.basin-3d-stats .stat {
+    display: flex;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.basin-3d-stats .stat.bound {
+    color: #0af;
+}
+
+.basin-3d-stats .stat.unbound {
+    color: #f80;
+}
+
+.basin-3d-stats .stat.plunge {
+    color: #f44;
+}
+
+.basin-3d-stats .stat.forbidden {
+    color: #666;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .plots.grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .controls-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .controls-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Kerr Tab */
+.tabs button.kerr {
+    border-color: #a0f;
+    color: #a0f;
+}
+
+.tabs button.kerr:hover {
+    background: #206;
+}
+
+.tabs button.kerr.active {
+    background: #a0f;
+    border-color: #a0f;
+    color: #000;
+}
+
+/* Kerr Controls */
+.controls .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.controls .control-group input[type="number"] {
+    padding: 6px 8px;
+    background: #0a0a0a;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #fff;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.controls .control-group input[type="number"]:focus {
+    border-color: #0af;
+    outline: none;
+}
+
+.controls .control-group .hint {
+    font-size: 0.7rem;
+    color: #666;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.controls button {
+    padding: 8px 20px;
+    background: #0af;
+    border: none;
+    border-radius: 4px;
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.controls button:hover {
+    background: #0cf;
+}
+
+.controls button:disabled {
+    background: #333;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* Kerr Grid Layout */
+.plots.grid-kerr {
+    grid-template-columns: 2fr 1fr;
+}
+
+.plot-container.kerr-plot {
+    min-height: 550px;
+}
+
+.plot-container.kerr-info {
+    min-height: 550px;
+    align-items: flex-start;
+}
+
+/* Kerr Info Panel */
+.info-panel {
+    width: 100%;
+    padding: 16px;
+    font-size: 0.85rem;
+}
+
+.info-panel.empty {
+    color: #666;
+    text-align: center;
+    padding-top: 40px;
+}
+
+.info-panel h3 {
+    color: #a0f;
+    margin-bottom: 12px;
+    font-size: 1rem;
+    border-bottom: 1px solid #333;
+    padding-bottom: 8px;
+}
+
+.info-panel table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.info-panel td {
+    padding: 6px 4px;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.info-panel td:first-child {
+    color: #888;
+}
+
+.info-panel td:last-child {
+    font-family: monospace;
+    color: #0af;
+    text-align: right;
+}
+
+.info-panel tr.separator td {
+    padding-top: 12px;
+    color: #666;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: none;
+}
+
+.info-panel .orbit-type.bound {
+    color: #0af;
+}
+
+.info-panel .orbit-type.unbound {
+    color: #f80;
+}
+
+.info-panel .orbit-type.plunge {
+    color: #f44;
+}
+
+/* Plot placeholder */
+.plot-placeholder {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+    .plots.grid-kerr {
+        grid-template-columns: 1fr;
+    }
+}
